@@ -161,7 +161,8 @@ def read_named_file(root, path):
         if not stat.S_ISREG(mode):
             raise ReviewError(f"--file: {path} is not a regular file")
         # Known limit: a file of any size goes into the brief, as the diff does. What bounds a brief is the context
-        # of the reviewer's model, which this command doesn't know. Revisit if a round fails because of it.
+        # of the reviewer's model, which this command doesn't know, and the reviewer's adapter, which refuses a brief
+        # that its agent would cut off. Revisit if a round fails because of the model's context.
         with open(full, "rb") as f:
             text = f.read().decode("utf-8")
     except OSError as error:

@@ -54,7 +54,7 @@ To hear a second opinion on a question, ask your agent for one. The reviewer ans
 
 Every review and every opinion runs a script in the skill, which runs the reviewer in a session that may only read, and prints what the run used. [What the reviewer gets](#what-the-reviewer-gets) lists what each run sends.
 
-A review covers the changes that git sees in the repository. The agent can also give the reviewer whole files, such as a draft that git ignores or a spec outside the repository, and with such files a review also works outside a git repository.
+A review covers the changes that git sees in the repository. The agent can also give the reviewer whole files, such as a draft that git ignores or a spec outside the repository, and with such files a review also works outside a git repository. When a change makes the brief longer than the 190,000 bytes that wissel sends Antigravity CLI, the script stops with an error before it starts the reviewer, and the agent tells you, so that you decide how the change gets reviewed: for example in several reviews of a part each, or by another agent.
 
 A review takes minutes. While the reviewer runs, the script prints a line a minute that says how long the run has lasted and how long ago the reviewer last printed anything; to see it, ask your agent how the review is going. The script doesn't stop a reviewer for being slow. It stops one that has printed nothing for 30 minutes, and the agent then runs that round once more; a reviewer's model can think for ten minutes without printing anything, so the limit is well above that. It also stops a run that is still going after an hour. To change a limit for one run, ask your agent to pass `--idle-timeout` or `--timeout`, in seconds.
 
@@ -241,6 +241,7 @@ Tried:
 - An allow rule in your own settings file doesn't reach a run. On 1.6.0, with both set, a run of `agy` alone that passed wissel's rules ended without an answer on a file that only such a rule covered, and Antigravity CLI's log of the run listed no allow rule but wissel's.
 - When a read that waits for an approval ends a run without an answer, wissel's message names what Antigravity CLI asked about, with any link resolved, as in `agy returned an empty response after denying: read_file(/private/etc/shells)`. Antigravity CLI's own advice follows it, to add an allow rule to your settings file. That advice doesn't help here, since such a rule doesn't reach a run. A deny rule for the file does keep the run going: the read then comes back as an error.
 - When Antigravity CLI is its own reviewer, wissel starts the review from an Antigravity CLI session, outside its terminal sandbox. Such a run returned a review and left the repository as it was, on 1.6.0. The session that started it ran without its interface, with the permission preset Auto; a session with the interface wasn't tried.
+- Antigravity CLI keeps only the first 192,000 bytes of a message and drops the rest without an error. The count includes what it adds to the message itself, which was 415 bytes with `gemini-4-neon-low` and 418 with `gemini-4-carbon-high`. On 1.6.5, through wissel's adapter, a message of 191,585 bytes arrived whole, and messages of 192,000 and 192,001 bytes arrived without their end. Before wissel checked the length, a review with a brief of about 466,000 bytes reached the reviewer cut off in the middle of the diff, without the files that the brief gave in full, and still came back with a verdict. So wissel sends Antigravity CLI no brief of more than 190,000 bytes: a review or an opinion with a longer one stops with an error before `agy` starts.
 
 Rests on the documentation only:
 
@@ -256,6 +257,7 @@ Known limits:
 - wissel passes on only the deny rules in your settings file. Antigravity CLI also keeps rules in a project scope and a shared scope. Whether deny rules there still apply to a run wasn't tried, and neither was whether an allow rule there lets a run read a file outside the directory.
 - The file where Antigravity CLI looks for the shared scope's rules, `~/.gemini/config/config.json`, also holds a setting of its own for access outside the workspace, `nonWorkspaceFileAccessPolicy`. On the machine of the tries, it was set to ask. Whether a run can read a file outside the directory when that setting allows such access wasn't tried.
 - Whether the mode that wissel sets also wins over `accept-edits` or `plan` saved in your settings file wasn't tried. In both modes, reading a file outside the directory that the run doesn't list waited for an approval as well, on 1.6.0, in runs that set the mode with `--mode`. If the saved mode wins, the run uses that mode.
+- The limit on a brief's length rests on the tries on 1.6.5 above. If a later version of Antigravity CLI cuts a message off sooner, or adds more than 2,000 bytes to it, a brief can be cut again, and wissel doesn't notice.
 
 ### Codex CLI
 

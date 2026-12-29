@@ -140,9 +140,9 @@ class AntigravityTest(unittest.TestCase):
         with open(self.agy.settings_file, "wb") as f:
             f.write(content if isinstance(content, bytes) else content.encode("utf-8"))
 
-    def assert_refused_before_agy_ran(self, message):
+    def assert_refused_before_agy_ran(self, message, prompt="Review this."):
         with self.assertRaises(agents.AgentError) as caught:
-            self.run_agy()
+            self.run_agy(prompt=prompt)
 
         self.assertTrue(str(caught.exception).startswith(message), str(caught.exception))
         self.assertFalse(os.path.exists(os.path.join(self.dir, "call.json")))
@@ -177,6 +177,22 @@ class AntigravityTest(unittest.TestCase):
 
         message = json.loads(self.call()["stdin"])
         self.assertEqual(message, {"event": "user", "message": {"content": "Review this.\nIt has two lines."}})
+
+    def test_sends_a_brief_of_190_000_bytes(self):
+        self.run_agy(prompt="x" * 190_000)
+
+        message = json.loads(self.call()["stdin"])
+        self.assertEqual(len(message["message"]["content"]), 190_000)
+
+    def test_refuses_a_brief_of_more_than_190_000_bytes(self):
+        self.assert_refused_before_agy_ran(
+            "the brief is 190,001 bytes, and agy takes at most 190,000: it cuts a longer message off without an error",
+            prompt="x" * 190_001)
+
+    def test_measures_a_brief_in_bytes_and_not_in_characters(self):
+        self.assert_refused_before_agy_ran(
+            "the brief is 210,000 bytes, and agy takes at most 190,000: it cuts a longer message off without an error",
+            prompt="\u20ac" * 70_000)
 
     def test_runs_in_the_given_directory(self):
         self.run_agy()

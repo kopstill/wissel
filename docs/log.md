@@ -2,6 +2,10 @@
 
 What git history and the OpenSpec changes don't hold goes here: research findings, directions dropped, and what a review came to. New entries go at the top, and an entry isn't revised later; [AGENTS.md](../AGENTS.md) says how to write one.
 
+## 2026-12-29 Implementation of `refuse-brief-over-agy-limit` reviewed
+
+Antigravity CLI reviewed the change at the high-risk tier, with `gemini-4-carbon-high`. Round 1 passed with no findings and no notes. The run took 5.4 min and 1,031,168 tokens.
+
 ## 2026-12-29 Plans of two changes reviewed
 
 Both changes are to be done before the first publication, as the maintainer decided on 2026-12-29.
@@ -19,7 +23,7 @@ The project was developed in a private repository from 2026-12-13, with working 
 
 Antigravity CLI reviewed the change at the high-risk tier, with `gemini-4-carbon-high`:
 
-- The first run got the whole change in one brief of about 467,000 bytes. Antigravity CLI 1.6.5 cut the brief off after 192,000 bytes without an error, so the reviewer saw the diff only as far as the middle of the agents spec, and none of the files that the brief gave in full after the diff. The run ended in `needs-attention` over one finding that didn't hold, on the name in `LICENSE`, which is the maintainer's public one. It took 8.7 min and 1,278,555 tokens.
+- The first run got the whole change in one brief of about 466,000 bytes. Antigravity CLI 1.6.5 cut the brief off after 192,000 bytes without an error, so the reviewer saw the diff only as far as the middle of the agents spec, and none of the files that the brief gave in full after the diff. The run ended in `needs-attention` over one finding that didn't hold, on the name in `LICENSE`, which is the maintainer's public one. It took 8.7 min and 1,278,555 tokens.
 - The change was then reviewed in four parts, each with a brief of under 160,000 bytes, which arrived whole: the documents; the review spec; the configuration, distribution, handoff, and workflow specs; and the opinion spec with the end of the agents spec. Each review passed in its first round with no findings, and their notes led to small corrections of wording in four specs. The runs took 13.5 min and 1,879,065 tokens, 11.1 min and 1,242,710 tokens, 6.2 min and 634,422 tokens, and 7.1 min and 1,473,727 tokens.
 
 The five runs used 6,508,479 tokens. The README doesn't list this limit of Antigravity CLI, and `review.py` doesn't check the size of a brief for it.

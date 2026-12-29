@@ -376,8 +376,28 @@ class Antigravity:
     deny = ("command(*)", "write_file(*)", "mcp(*)", "read_url(*)", "execute_url(*)")
     # The user's own settings file, where agy's documentation puts it; `~` is expanded when it is read.
     settings_file = "~/.gemini/antigravity-cli/settings.json"
+    # The longest brief that a run gets, in bytes of UTF-8. agy keeps only the first 192,000 bytes of a message and
+    # drops the rest without an error, so the agent would answer a longer brief having seen only its start.
+    # Tried on 1.6.5, through this adapter as it was before it checked the length:
+    # - A review with a brief of about 466,000 bytes reached the agent cut off in the middle of the diff, and still came
+    #   back with a verdict. The 192,000 bytes that were kept were 140,322 characters, since the brief held Chinese
+    #   text, so agy counts bytes.
+    # - The count includes what agy adds to the message itself: 415 bytes with gemini-4-neon-low, and 418 in reviews
+    #   with gemini-4-carbon-high. The difference is the length of the model's name.
+    # - A message of 191,585 bytes, which is 192,000 with those 415 added, arrived whole. Messages of 192,000 and
+    #   192,001 bytes both arrived without their end.
+    # - Four reviews with briefs of 126,089 to 156,573 bytes arrived whole.
+    # So the limit leaves 2,000 bytes for what agy adds.
+    # Known limit: if a later version of agy cuts a message off sooner, or adds more than 2,000 bytes to it, a brief can
+    # be cut again, and nothing here notices. Revisit when agy's changelog tells of a change to either, or when a
+    # reviewer says that its brief stops partway.
+    longest_brief = 190_000
 
     def run_read_only(self, prompt, cwd, model, timeout, idle_timeout, readable=(), effort=None, *, report):
+        size = len(prompt.encode("utf-8", "replace"))
+        if size > self.longest_brief:
+            raise AgentError(f"the brief is {size:,} bytes, and {self.name} takes at most {self.longest_brief:,}:"
+                             " it cuts a longer message off without an error")
         # `effort` is always None here, since `efforts` is empty.
         # For this run only; see the documentation-only boundaries above.
         settings = {
