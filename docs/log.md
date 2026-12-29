@@ -2,6 +2,13 @@
 
 What git history and the OpenSpec changes don't hold goes here: research findings, directions dropped, and what a review came to. New entries go at the top, and an entry isn't revised later; [AGENTS.md](../AGENTS.md) says how to write one.
 
+## 2026-12-29 Plans of two changes reviewed
+
+Both changes are to be done before the first publication, as the maintainer decided on 2026-12-29.
+
+- `refuse-brief-over-agy-limit`: Antigravity CLI reviewed the plan at the high-risk tier, with `gemini-4-carbon-high`. Round 1 ended in `needs-attention` with seven findings, six of them on a procedure for reviewing a change in parts, which the plan then dropped, as its proposal says. Round 2 passed. The runs took 13.6 min and 1,330,783 tokens, and 6.8 min and 1,315,525 tokens.
+- `fix-configuration-path-rules`: Antigravity CLI gave the plan the high-risk review, with `gemini-4-neon-xhigh`, the model for a regular change. Round 1 ended in `needs-attention` with one finding, on which files state the two rules. Round 2 passed. The runs took 4.8 min and 920,654 tokens, and 1.9 min and 198,115 tokens.
+
 ## 2026-12-29 Set up as an open-source project
 
 The project was developed in a private repository from 2026-12-13, with working records in Chinese. That history isn't published. This repository starts from the files as they stood on 2026-12-29, with these changes:
