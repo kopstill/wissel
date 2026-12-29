@@ -2,6 +2,10 @@
 
 What git history and the OpenSpec changes don't hold goes here: research findings, directions dropped, and what a review came to. New entries go at the top, and an entry isn't revised later; [AGENTS.md](../AGENTS.md) says how to write one.
 
+## 2026-12-30 Plan of `reproduce-findings-before-fixing` reviewed
+
+Antigravity CLI reviewed the plan at the high-risk tier, with `gemini-4-carbon-high`. Round 1 ended in `needs-attention` with four findings: the run of a finding's case was tied to changing something, so a finding could be disputed without a run; running the case again and keeping it as a test had no condition; the evidence could name a place outside the repository, which the reviewer can't open; and the trial didn't keep apart what a session does before round 1. Round 2 ended in `needs-attention` with two findings, on which runs of the trial count and on what counts as having run the case first. Round 3 passed. The runs took 11.0 min and 1,171,216 tokens, 6.6 min and 424,595 tokens, and 4.0 min and 395,848 tokens.
+
 ## 2026-12-29 Implementation of `fix-configuration-path-rules` reviewed
 
 Antigravity CLI reviewed the change at the regular tier, with `gemini-4-neon-xhigh`. Round 1 passed with no findings. Its one note, on what the test of `~other/rules.md` can't show, is marked as a known limit in the test. The run took 2.1 min and 565,522 tokens.
