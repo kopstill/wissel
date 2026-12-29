@@ -2,6 +2,10 @@
 
 What git history and the OpenSpec changes don't hold goes here: research findings, directions dropped, and what a review came to. New entries go at the top, and an entry isn't revised later; [AGENTS.md](../AGENTS.md) says how to write one.
 
+## 2026-12-29 Implementation of `fix-configuration-path-rules` reviewed
+
+Antigravity CLI reviewed the change at the regular tier, with `gemini-4-neon-xhigh`. Round 1 passed with no findings. Its one note, on what the test of `~other/rules.md` can't show, is marked as a known limit in the test. The run took 2.1 min and 565,522 tokens.
+
 ## 2026-12-29 Implementation of `refuse-brief-over-agy-limit` reviewed
 
 Antigravity CLI reviewed the change at the high-risk tier, with `gemini-4-carbon-high`. Round 1 passed with no findings and no notes. The run took 5.4 min and 1,031,168 tokens.

@@ -159,8 +159,6 @@ def _parse(check, data):
 
     # The wissel-handoff skill reads this table itself, and the commands have no use for its value: they only
     # check it, as strictly as the other tables. The directory need not exist, since the skill creates it.
-    # Known limit: like the paths in [rules], a bare "~" passes here, while the skill takes only paths that
-    # start with ~/ and uses /tmp for it. Revisit if a user ever writes it.
     handoff = data.get("handoff", {})
     check.keys("[handoff]", handoff, HANDOFF_KEYS)
     if "directory" in handoff:
@@ -232,9 +230,9 @@ class _Checker:
         return tuple(self.path(item, entry) for entry in value)
 
     def path(self, item, value):
-        """Return the path with a leading ~ expanded to the home directory; refuse a relative one."""
+        """Return the path with a leading ~/ expanded to the home directory; refuse a relative one."""
         path = self.string(item, value)
-        if path == "~" or path.startswith("~/"):
+        if path.startswith("~/"):
             path = os.path.expanduser(path)
         if not os.path.isabs(path):
             self.fail(item, f"{value!r} is relative; write an absolute path or one that starts with ~/")

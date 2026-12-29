@@ -361,6 +361,24 @@ class RulesTest(ConfigTestCase):
 
                 self.assert_refused(path, f"[rules] {key}", "rules/engineering.md", "absolute")
 
+    def test_refuses_a_path_into_another_users_home_directory(self):
+        # Known limit: on a machine without a user named `other`, this would also pass if the check expanded such a
+        # path, since expanduser then returns it as it is. Revisit if the check ever expands more than ~/.
+        for key in ("reviewer", "implementer"):
+            with self.subTest(key=key):
+                path = self.write(ROLES + f'[rules]\n{key} = ["~other/rules.md"]\n')
+
+                self.assert_refused(path, f"[rules] {key}", "'~other/rules.md' is relative",
+                                    "write an absolute path or one that starts with ~/")
+
+    def test_refuses_a_tilde_alone(self):
+        for key in ("reviewer", "implementer"):
+            with self.subTest(key=key):
+                path = self.write(ROLES + f'[rules]\n{key} = ["~"]\n')
+
+                self.assert_refused(path, f"[rules] {key}", "'~' is relative",
+                                    "write an absolute path or one that starts with ~/")
+
     def test_refuses_an_empty_list_and_says_to_list_a_file_or_drop_the_key(self):
         for key in ("reviewer", "implementer"):
             with self.subTest(key=key):
@@ -473,6 +491,12 @@ class HandoffTest(ConfigTestCase):
         path = self.write(ROLES + '[handoff]\ndirectory = "handoffs"\n')
 
         self.assert_refused(path, "[handoff] directory", "'handoffs' is relative",
+                            "write an absolute path or one that starts with ~/")
+
+    def test_refuses_a_tilde_alone(self):
+        path = self.write(ROLES + '[handoff]\ndirectory = "~"\n')
+
+        self.assert_refused(path, "[handoff] directory", "'~' is relative",
                             "write an absolute path or one that starts with ~/")
 
     def test_refuses_an_empty_directory(self):
