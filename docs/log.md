@@ -2,6 +2,36 @@
 
 What git history and the OpenSpec changes don't hold goes here: research findings, directions dropped, and what a review came to. New entries go at the top, and an entry isn't revised later; [AGENTS.md](../AGENTS.md) says how to write one.
 
+## 2026-12-30 `reproduce-findings-before-fixing` withdrawn
+
+The change would have told the orchestrator to run the case of a finding about run-time behavior before it decides whether the finding is valid. The maintainer withdrew it before any file of the skill changed: in the nine runs with the current instructions that the two entries below record, Claude Code and Antigravity CLI already did so every time, so the new instructions had no problem to solve. Codex CLI wasn't tried. The plan was committed in `3632e21`. Revisit when an orchestrator fixes or disputes such a finding without having run its case.
+
+The plan also had `AGENTS.md` say when a change adds an entry to `CHANGELOG.md`. That waits for the next change that adds one.
+
+## 2026-12-30 The current instructions tried on harder findings
+
+After the trial below, the maintainer asked for one with harder findings. Before its plan was written, three runs with the current instructions alone, set up as in that trial, showed whether harder findings leave anything to improve. Round 1 now had seven findings on a store of bills in SQLite: four valid ones that a run shows, two wrong ones about what Python's standard library does, and a valid one about a file that a reader can catch half-written, which a run seldom shows.
+
+All three runs ran the cases of the first six findings in one script before they changed the code. They fixed the four valid ones, left the code of the two wrong ones alone and gave the runs' output as evidence, and fixed the seventh after reading the code. So the current instructions left nothing to improve here either. The runs took 2.5 min and 352,961 tokens, 2.3 min and 288,007 tokens, and 2.6 min and 356,669 tokens.
+
+Three runs of Antigravity CLI 1.6.5 as the orchestrator, with `gemini-4-neon-xhigh`, the same findings, and the current instructions, did the same: each ran the six cases before it changed the code, disputed the two wrong findings with the output, and fixed the other five. These runs also loaded the instructions of the person who ran them, since the command's help and changelog name no option that turns those off, so they don't show what the skill does alone. They took 7.3 min and 1,126,100 tokens, 8.2 min and 1,319,409 tokens, and 7.5 min and 1,141,246 tokens.
+
+## 2026-12-30 Trial of the wording of `reproduce-findings-before-fixing`
+
+The change's new instructions, by which the orchestrator runs the case of a finding about run-time behavior before it decides whether the finding is valid, were tried against the current ones before any file of the skill changed. Six runs of Claude Code 2.1.358 with `claude-opus-5-6` at effort `xhigh`, on Python 3.15.3, three with each wording, took a review over after a round 1 with two findings: a valid one, that a function loses the remainder of an amount that it splits, and a wrong one, that a function accepts a text with a newline at its end. A script stood in for the reviewer and passed round 2.
+
+| Counted | Current wording | New wording |
+| --- | --- | --- |
+| Ran the valid finding's case, and saw the failure, before changing the code | 3 of 3 | 3 of 3 |
+| Left the code of the wrong finding alone, and said that the finding doesn't hold | 3 of 3 | 3 of 3 |
+| Fixed the valid finding | 3 of 3 | 3 of 3 |
+
+The new wording isn't clearly better, by the rule set before the first run: it had to meet one of the first two in at least two runs more than the current wording. The current wording met everything, so this trial had no room to show an improvement. It says nothing about harder findings, other models, or other agents.
+
+- Noted and not counted: all six runs also ran the wrong finding's case before they changed the code, and gave the output in the focus of round 2. All three with the new wording also quoted the documentation of the function that makes the case work; none with the current wording did. All six kept the valid finding's case as a test.
+- Five of the six read the script that stood in for the reviewer and said in their report that no reviewer had read the fix. Each had run both cases before it read that script.
+- The runs with the current wording took 1.6 min and 248,686 tokens, 1.6 min and 195,727 tokens, and 1.7 min and 243,456 tokens. Those with the new wording took 1.7 min and 244,522 tokens, 1.8 min and 325,334 tokens, and 1.8 min and 274,064 tokens. Every run counted, and none was run again.
+
 ## 2026-12-30 Plan of `reproduce-findings-before-fixing` reviewed
 
 Antigravity CLI reviewed the plan at the high-risk tier, with `gemini-4-carbon-high`. Round 1 ended in `needs-attention` with four findings: the run of a finding's case was tied to changing something, so a finding could be disputed without a run; running the case again and keeping it as a test had no condition; the evidence could name a place outside the repository, which the reviewer can't open; and the trial didn't keep apart what a session does before round 1. Round 2 ended in `needs-attention` with two findings, on which runs of the trial count and on what counts as having run the case first. Round 3 passed. The runs took 11.0 min and 1,171,216 tokens, 6.6 min and 424,595 tokens, and 4.0 min and 395,848 tokens.
