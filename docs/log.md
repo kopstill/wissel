@@ -2,6 +2,22 @@
 
 What git history and the OpenSpec changes don't hold goes here: research findings, directions dropped, and what a review came to. New entries go at the top, and an entry isn't revised later; [AGENTS.md](../AGENTS.md) says how to write one.
 
+## 2026-12-30 A second reviewer tried on three changes with known problems, and dropped
+
+The idea was to have two agents review a high-risk change instead of one. The trial asked whether the second finds valid problems that hold a change back and that the first misses. Antigravity CLI with `gemini-4-carbon-high` and Claude Code with `claude-fable-5-2` at effort `xhigh` each ran round 1 once, at the high-risk tier, on three changes to wissel from before its public history, in the state they had before their known problems were fixed.
+
+| Change | Antigravity CLI | Claude Code |
+| --- | --- | --- |
+| Pass the user's deny rules to a run of Antigravity CLI | Passed, and missed the known problem | Passed, and missed the known problem |
+| Add the handoff skill | Two findings: front matter that isn't valid YAML, and contradictory steps for working out the directory | One finding, the front matter; the steps were in a note |
+| List the reviewers and the rule files in the configuration | Passed | One finding: the README and the comments claimed more than the record of the trials showed |
+
+The rule set before the runs was that a second reviewer is worth a plan if Claude Code finds such a problem, missed by Antigravity CLI, in at least two of the three changes, and that the maintainer decides if it does in one. It did in one, and the maintainer decided against it, so D10 in [decisions.md](decisions.md) stands. That finding was valid, but its consequence was small: the claims had been checked, and only the record left them out. Both agents missed the most serious problem, since fixed, that a broken symbolic link to the user's settings file let the run go on without the user's deny rules.
+
+- Limits: each agent reviewed each change once, and there was no control in which Antigravity CLI reviewed a change twice. So a difference can come from chance or from a second look, and not from the other agent. In the original reviews, Antigravity CLI with `gemini-4-neon-xhigh` had found a problem in the first change and one in the third that `gemini-4-carbon-high` missed here. That doesn't rank the two models, since most of the known problems are known because `gemini-4-neon-xhigh` found them.
+- Codex CLI wasn't tried. Revisit when a model of another vendor is available for such a trial.
+- The runs of Antigravity CLI took 5.8 min and 977,163 tokens, 7.6 min and 610,085 tokens, and 7.1 min and 879,089 tokens. Those of Claude Code took 4.8 min and 1,119,834 tokens, 6.8 min and 613,356 tokens, and 6.1 min and 1,397,000 tokens.
+
 ## 2026-12-30 `reproduce-findings-before-fixing` withdrawn
 
 The change would have told the orchestrator to run the case of a finding about run-time behavior before it decides whether the finding is valid. The maintainer withdrew it before any file of the skill changed: in the nine runs with the current instructions that the two entries below record, Claude Code and Antigravity CLI already did so every time, so the new instructions had no problem to solve. Codex CLI wasn't tried. The plan was committed in `3632e21`. Revisit when an orchestrator fixes or disputes such a finding without having run its case.
